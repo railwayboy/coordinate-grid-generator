@@ -168,8 +168,8 @@
                             </label>
                         </div>
                         <div class="grid grid-cols-4 gap-2">
-                            <div><label class="text-[11px] text-slate-400 block mb-1">Min</label><input type="number" id="xMin" value="-10" step="any" oninput="updateGridFromInput()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-white"></div>
-                            <div><label class="text-[11px] text-slate-400 block mb-1">Max</label><input type="number" id="xMax" value="10" step="any" oninput="updateGridFromInput()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-white"></div>
+                            <div><label class="text-[11px] text-slate-400 block mb-1">X Min</label><input type="number" id="xMin" value="-10" step="any" oninput="updateGridFromInput()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-white"></div>
+                            <div><label class="text-[11px] text-slate-400 block mb-1">X Max</label><input type="number" id="xMax" value="10" step="any" oninput="updateGridFromInput()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-white"></div>
                             <div><label class="text-[11px] text-slate-400 block mb-1">Grid Step</label><input type="number" id="xStep" value="1" min="0.0001" step="any" oninput="updateGridFromInput()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-white"></div>
                             <div><label class="text-[11px] text-blue-400 block mb-1">Label Step</label><input type="number" id="xLabelStep" value="2" min="0.0001" step="any" oninput="updateGridFromInput()" class="w-full bg-slate-950 border border-blue-900/60 rounded px-2 py-1 text-xs text-blue-200"></div>
                         </div>
@@ -180,8 +180,8 @@
                             <i class="fa-solid fa-arrows-up-down"></i> Y-Axis Limits & Labels
                         </span>
                         <div class="grid grid-cols-4 gap-2">
-                            <div><label class="text-[11px] text-slate-400 block mb-1">Min</label><input type="number" id="yMin" value="-10" step="any" oninput="updateGridFromInput()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-white"></div>
-                            <div><label class="text-[11px] text-slate-400 block mb-1">Max</label><input type="number" id="yMax" value="10" step="any" oninput="updateGridFromInput()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-white"></div>
+                            <div><label class="text-[11px] text-slate-400 block mb-1">Y Min</label><input type="number" id="yMin" value="-10" step="any" oninput="updateGridFromInput()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-white"></div>
+                            <div><label class="text-[11px] text-slate-400 block mb-1">Y Max</label><input type="number" id="yMax" value="10" step="any" oninput="updateGridFromInput()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-white"></div>
                             <div><label class="text-[11px] text-slate-400 block mb-1">Grid Step</label><input type="number" id="yStep" value="1" min="0.0001" step="any" oninput="updateGridFromInput()" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-white"></div>
                             <div><label class="text-[11px] text-indigo-400 block mb-1">Label Step</label><input type="number" id="yLabelStep" value="2" min="0.0001" step="any" oninput="updateGridFromInput()" class="w-full bg-slate-950 border border-indigo-900/60 rounded px-2 py-1 text-xs text-indigo-200"></div>
                         </div>
@@ -234,10 +234,8 @@
                             <span id="activeModeIndicator" class="text-[10px] font-semibold text-blue-400 bg-blue-950/80 px-2 py-0.5 rounded border border-blue-800/60 uppercase">Cartesian (2D) Mode</span>
                         </div>
 
-                        <!-- Object type selector (built dynamically; locked types are disabled) -->
                         <div class="flex gap-1 bg-slate-950 p-1 rounded-lg text-xs font-medium border border-slate-800" id="plotTypeBar"></div>
 
-                        <!-- Mode lock panel -->
                         <div id="lockPanel" class="bg-slate-950/70 border border-slate-800 rounded-lg p-2.5 space-y-2">
                             <div class="flex items-center justify-between gap-2">
                                 <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer font-medium">
@@ -253,7 +251,6 @@
                             <div id="modeRulesList" class="grid grid-cols-2 gap-1.5"></div>
                         </div>
 
-                        <!-- Color Selector -->
                         <div id="colorSection" class="space-y-1.5 pt-1">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs text-slate-300 font-medium">Object Color</span>
@@ -274,7 +271,6 @@
                             </div>
                         </div>
 
-                        <!-- Inputs for Cartesian 2D, Complex, and 1D Line -->
                         <div id="plotInputs" class="pt-2">
                             <!-- 2D Point Input -->
                             <div id="inputs-point" class="space-y-2">
@@ -323,6 +319,52 @@
                                 <p class="text-[10px] text-slate-500 leading-snug">Reads as <span class="font-mono text-slate-400">y [op] expression</span>. Or type a full relation such as <span class="font-mono text-slate-400">x^2 + y^2 &lt; 25</span> or <span class="font-mono text-slate-400">x &gt;= 2</span> (operator box is then ignored).</p>
                             </div>
 
+                            <!-- Optional Domain & Range Restriction -->
+                            <div id="domainRangeSection" class="hidden bg-slate-950/70 border border-slate-800 rounded-lg p-2.5 space-y-2 mt-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-semibold text-blue-400 uppercase tracking-wider flex items-center gap-1.5">
+                                        <i class="fa-solid fa-crop-simple"></i> Domain &amp; Range (Optional)
+                                    </span>
+                                    <button type="button" onclick="clearDomainRangeInputs()" class="text-[10px] text-slate-500 hover:text-slate-300">Clear</button>
+                                </div>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <div><label class="text-[10px] text-slate-400 block mb-0.5">x min</label><input type="number" id="drXMin" step="any" placeholder="−∞" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white placeholder-slate-600"></div>
+                                    <div><label class="text-[10px] text-slate-400 block mb-0.5">x max</label><input type="number" id="drXMax" step="any" placeholder="+∞" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white placeholder-slate-600"></div>
+                                    <div><label class="text-[10px] text-slate-400 block mb-0.5">y min</label><input type="number" id="drYMin" step="any" placeholder="−∞" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white placeholder-slate-600"></div>
+                                    <div><label class="text-[10px] text-slate-400 block mb-0.5">y max</label><input type="number" id="drYMax" step="any" placeholder="+∞" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white placeholder-slate-600"></div>
+                                </div>
+                                <p class="text-[10px] text-slate-500 leading-snug">Leave any box blank for unbounded. Applies a clip box to curves and inequality shading.</p>
+                                <div class="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80">
+                                    <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
+                                        <input type="checkbox" id="showEndArrows" checked class="rounded bg-slate-800 border-slate-700 text-blue-600">
+                                        <span>Curve arrows</span>
+                                    </label>
+                                    <select id="endArrowMode" class="bg-slate-900 border border-slate-800 rounded px-1.5 py-0.5 text-[11px] text-white">
+                                        <option value="auto" selected>Auto (±∞ ends)</option>
+                                        <option value="both">Both ends</option>
+                                        <option value="left">Left / Start only</option>
+                                        <option value="right">Right / End only</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Optional Shading-Only Domain & Range (Inequalities) -->
+                            <div id="shadeDomainRangeSection" class="hidden bg-slate-950/70 border border-purple-900/40 rounded-lg p-2.5 space-y-2 mt-2">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[10px] font-semibold text-purple-400 uppercase tracking-wider flex items-center gap-1.5">
+                                        <i class="fa-solid fa-fill-drip"></i> Shading Domain &amp; Range (Optional)
+                                    </span>
+                                    <button type="button" onclick="clearShadeDomainRangeInputs()" class="text-[10px] text-slate-500 hover:text-slate-300">Clear</button>
+                                </div>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <div><label class="text-[10px] text-slate-400 block mb-0.5">shade x min</label><input type="number" id="shDrXMin" step="any" placeholder="−∞" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white placeholder-slate-600"></div>
+                                    <div><label class="text-[10px] text-slate-400 block mb-0.5">shade x max</label><input type="number" id="shDrXMax" step="any" placeholder="+∞" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white placeholder-slate-600"></div>
+                                    <div><label class="text-[10px] text-slate-400 block mb-0.5">shade y min</label><input type="number" id="shDrYMin" step="any" placeholder="−∞" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white placeholder-slate-600"></div>
+                                    <div><label class="text-[10px] text-slate-400 block mb-0.5">shade y max</label><input type="number" id="shDrYMax" step="any" placeholder="+∞" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white placeholder-slate-600"></div>
+                                </div>
+                                <p class="text-[10px] text-slate-500 leading-snug">Restricts only the shaded region while keeping the boundary line and its arrows full-length.</p>
+                            </div>
+
                             <!-- 1D Number Line Inequality Input -->
                             <div id="inputs-inequality1d" class="hidden space-y-2">
                                 <div class="grid grid-cols-2 gap-2">
@@ -369,47 +411,6 @@
                                 <div><label class="text-[10px] text-slate-400 block mb-1">Label (optional)</label><input type="text" id="vecLabel" value="" placeholder="e.g. \vec{v}" class="w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-white font-mono"></div>
                             </div>
 
-                            <!-- Domain & Range Restriction (for Functions & Inequalities) -->
-                            <div id="domainRangeSection" class="hidden mt-2 p-2.5 bg-slate-950/70 border border-slate-800 rounded-lg space-y-2">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                                        <i class="fa-solid fa-crop-simple text-blue-400"></i> Domain &amp; Range (Optional)
-                                    </span>
-                                    <button type="button" onclick="clearDomainRangeInputs()" class="text-[10px] text-slate-500 hover:text-slate-300">Clear</button>
-                                </div>
-                                <div class="grid grid-cols-2 gap-1.5">
-                                    <div>
-                                        <label class="text-[10px] text-slate-500 block mb-0.5">x min</label>
-                                        <input type="number" id="drXMin" step="any" placeholder="-∞" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white font-mono">
-                                    </div>
-                                    <div>
-                                        <label class="text-[10px] text-slate-500 block mb-0.5">x max</label>
-                                        <input type="number" id="drXMax" step="any" placeholder="+∞" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white font-mono">
-                                    </div>
-                                    <div>
-                                        <label class="text-[10px] text-slate-500 block mb-0.5">y min</label>
-                                        <input type="number" id="drYMin" step="any" placeholder="-∞" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white font-mono">
-                                    </div>
-                                    <div>
-                                        <label class="text-[10px] text-slate-500 block mb-0.5">y max</label>
-                                        <input type="number" id="drYMax" step="any" placeholder="+∞" class="w-full bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-white font-mono">
-                                    </div>
-                                </div>
-                                <p class="text-[10px] text-slate-500 leading-snug">Leave any box blank for unbounded. Applies a clip box to curves and inequality shading.</p>
-                                <div class="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/80">
-                                    <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer">
-                                        <input type="checkbox" id="showEndArrows" checked class="rounded bg-slate-800 border-slate-700 text-blue-600 focus:ring-0">
-                                        <span>Curve arrows</span>
-                                    </label>
-                                    <select id="endArrowMode" class="bg-slate-900 border border-slate-800 rounded px-2 py-1 text-[11px] text-white">
-                                        <option value="auto" selected>Auto (±∞ ends)</option>
-                                        <option value="both">Both ends</option>
-                                        <option value="left">Left / Start only</option>
-                                        <option value="right">Right / End only</option>
-                                    </select>
-                                </div>
-                            </div>
-
                             <div class="mt-2 p-2 bg-slate-950 border border-slate-800/80 rounded-lg flex items-center justify-between">
                                 <span class="text-[10px] text-slate-500 font-medium">LaTeX Preview:</span>
                                 <div id="latexLivePreview" class="text-sm font-serif text-blue-300"></div>
@@ -427,6 +428,10 @@
                     </div>
 
                     <div class="space-y-2">
+                        <label class="flex items-center gap-2 text-xs text-purple-300 cursor-pointer bg-slate-900/80 border border-purple-900/40 px-2.5 py-2 rounded-lg">
+                            <input type="checkbox" id="shadeIntersectionOnly" onchange="updateConfig('shadeIntersectionOnly', this.checked)" class="rounded bg-slate-800 border-slate-700 text-purple-500 focus:ring-0">
+                            <span>Shade intersection only (systems)</span>
+                        </label>
                         <div class="flex items-center justify-between">
                             <label class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Active Plots (<span id="plotCount">0</span>)</label>
                             <button onclick="clearAllPlots()" class="text-[11px] text-rose-400 hover:underline">Clear All</button>
@@ -478,9 +483,10 @@
                                 </select>
                             </div>
                         </div>
-                        <div class="flex gap-4">
+                        <div class="flex flex-wrap gap-x-4 gap-y-2">
                             <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer"><input type="checkbox" id="showAxes" checked onchange="updateConfig('showAxes', this.checked)" class="rounded bg-slate-800 border-slate-700 text-blue-600"> Show axes</label>
                             <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer"><input type="checkbox" id="showNumbers" checked onchange="updateConfig('showNumbers', this.checked)" class="rounded bg-slate-800 border-slate-700 text-blue-600"> Show numbers</label>
+                            <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer"><input type="checkbox" id="showOrigin" checked onchange="updateConfig('showOrigin', this.checked)" class="rounded bg-slate-800 border-slate-700 text-blue-600"> Show 0</label>
                         </div>
                         <div class="space-y-2">
                             <div><div class="flex justify-between text-[11px] text-slate-400"><span>Axis thickness</span><span id="axisWidthVal">2</span></div>
@@ -495,15 +501,27 @@
                             <div>
                                 <label class="text-[11px] text-slate-400 block mb-1">Number Font</label>
                                 <select id="fontFamily" onchange="updateConfig('fontFamily', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded px-1.5 py-1 text-xs text-white">
-                                    <option value="Inter, Arial, sans-serif">Inter</option><option value="Lora, Georgia, serif">Lora (serif)</option>
-                                    <option value="'Fira Code', monospace">Fira Code</option><option value="Caveat, cursive">Caveat (hand)</option>
+                                    <option value="Inter, Arial, sans-serif">Inter</option>
+                                    <option value="Lora, Georgia, serif">Lora (serif)</option>
+                                    <option value="'Fira Code', monospace">Fira Code</option>
+                                    <option value="Caveat, cursive">Caveat (hand)</option>
+                                    <option value="'Century Gothic', CenturyGothic, AppleGothic, 'URW Gothic', sans-serif">Century Gothic</option>
+                                    <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                                    <option value="Cambria, Georgia, serif">Cambria (Regular)</option>
+                                    <option value="'Cambria Math', Cambria, STIXGeneral, Georgia, serif">Cambria Math</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="text-[11px] text-slate-400 block mb-1">Label Font</label>
                                 <select id="labelFontFamily" onchange="updateConfig('labelFontFamily', this.value)" class="w-full bg-slate-950 border border-slate-800 rounded px-1.5 py-1 text-xs text-white">
-                                    <option value="Inter, Arial, sans-serif">Inter</option><option value="Lora, Georgia, serif">Lora (serif)</option>
-                                    <option value="'Fira Code', monospace">Fira Code</option><option value="Caveat, cursive">Caveat (hand)</option>
+                                    <option value="Inter, Arial, sans-serif">Inter</option>
+                                    <option value="Lora, Georgia, serif">Lora (serif)</option>
+                                    <option value="'Fira Code', monospace">Fira Code</option>
+                                    <option value="Caveat, cursive">Caveat (hand)</option>
+                                    <option value="'Century Gothic', CenturyGothic, AppleGothic, 'URW Gothic', sans-serif">Century Gothic</option>
+                                    <option value="'Times New Roman', Times, serif">Times New Roman</option>
+                                    <option value="Cambria, Georgia, serif">Cambria (Regular)</option>
+                                    <option value="'Cambria Math', Cambria, STIXGeneral, Georgia, serif">Cambria Math</option>
                                 </select>
                             </div>
                         </div>
@@ -588,7 +606,7 @@
                     <option value="1">1× (screen)</option><option value="2" selected>2× (sharp)</option><option value="3">3× (print)</option><option value="4">4× (large print)</option>
                 </select>
             </div>
-            <div class="grid grid-cols-4 gap-2">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <button onclick="copyPNGToClipboard()" class="p-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-1">
                     <i class="fa-solid fa-copy text-lg"></i><span>Copy PNG</span>
                 </button>
@@ -602,27 +620,22 @@
                     <i class="fa-solid fa-print text-lg"></i><span>Print / PDF</span>
                 </button>
             </div>
-            <p class="text-[11px] text-slate-500 leading-snug">Worksheet mode exports the whole letter-size page (title, prompts and every grid). Transparent backgrounds stay transparent and are tightly cropped in single-grid mode for clean pasting into Google Docs.</p>
+            <p class="text-[11px] text-slate-500 leading-snug">Worksheet mode exports the whole letter-size page (title, prompts and every grid). Transparent backgrounds automatically crop extra empty space around Single Grid PNG exports.</p>
         </div>
     </div>
 
     <div id="toastHost" class="fixed bottom-4 right-4 z-[60] flex flex-col gap-2 pointer-events-none no-print"></div>
 
-    <!-- JavaScript Logic & Expression Engine -->
     <script>
 'use strict';
-/* =====================================================================
-   GridCraft – Coordinate Grid & Math Studio
-   ===================================================================== */
 const $ = id => document.getElementById(id);
 const svgNS = 'http://www.w3.org/2000/svg';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-/* ---------- Static tables ---------- */
 const PLANE_MODES = {
-    cartesian:  { label: 'Cartesian (2D) Mode',      short: 'Cartesian',  types: ['point', 'function', 'inequality', 'vector'], defaultType: 'function' },
-    complex:    { label: 'Complex Plane (ℂ) Mode',   short: 'Complex',    types: ['complex', 'point', 'vector'],                defaultType: 'complex' },
-    numberline: { label: '1D Number Line Mode',      short: 'Number Line', types: ['point', 'inequality1d'],                    defaultType: 'inequality1d' }
+    cartesian:  { label: 'Cartesian (2D) Mode',      short: 'Cartesian',   types: ['point', 'function', 'inequality', 'vector'], defaultType: 'function' },
+    complex:    { label: 'Complex Plane (ℂ) Mode',   short: 'Complex',     types: ['complex', 'point', 'vector'],                defaultType: 'complex' },
+    numberline: { label: '1D Number Line Mode',      short: 'Number Line', types: ['point', 'inequality1d'],                     defaultType: 'inequality1d' }
 };
 const TYPE_META = {
     point:        { label: 'Point' },
@@ -669,11 +682,12 @@ function makeDefaultConfig() {
         xAxisLabel: 'x', yAxisLabel: 'y',
         arrowPosition: 'both', arrowStyle: 'triangle', arrowSize: 'medium',
         subdivisions: 1, gridType: 'lines',
-        showAxes: true, showNumbers: true,
+        showAxes: true, showNumbers: true, showOrigin: true,
         transparentBg: false, colorBg: '#ffffff', colorAxis: '#0f172a', colorGrid: '#cbd5e1', colorMinor: '#f1f5f9',
-        fontFamily: 'Inter, Arial, sans-serif', labelFontFamily: "Lora, Georgia, serif",
+        fontFamily: 'Inter, Arial, sans-serif', labelFontFamily: 'Lora, Georgia, serif',
         fontSize: 13, axisWidth: 2, gridWidth: 1,
         layoutMode: 'single', gridCount: 1, hidePlots: false,
+        shadeIntersectionOnly: false,
         wsTitle: 'Name: ____________________   Date: _________   Class: ________',
         wsSubtitle: 'Topic: Graphing Functions, Logarithms & Relations',
         prompts: DEFAULT_PROMPTS.slice(),
@@ -691,10 +705,7 @@ const labelDirty = { point: false, complex: false };
 const counters = { point: 1, complex: 1 };
 
 /* =====================================================================
-   Expression engine  (recursive-descent parser – no eval / new Function)
-   Supports: + - * / ^, implicit multiplication (2x, 3(x+1), (x+1)(x-1)),
-   |abs|, \frac{a}{b}, \sqrt{x}, \sqrt[n]{x}, log(x) [base 10], ln(x),
-   log_2(x), log_{b}(x), sin^2(x), sin^{-1}(x), pi, e, \pi, \cdot …
+   Expression engine
    ===================================================================== */
 const Expr = (() => {
     const FUNCS = {
@@ -713,7 +724,6 @@ const Expr = (() => {
         .filter(w => !/\d/.test(w)).sort((a, b) => b.length - a.length);
     const isFuncName = n => !!(FUNCS[n] || ALIAS[n]);
 
-    // Real-valued power: handles odd roots of negatives, e.g. (-8)^(1/3) = -2
     function pow(a, b) {
         if (a >= 0 || Number.isInteger(b)) return Math.pow(a, b);
         for (let q = 3; q <= 15; q += 2) {
@@ -760,7 +770,7 @@ const Expr = (() => {
                         throw new Error(run.length > 1 ? `Unknown name "${run}"` : `Unknown variable "${found}" (use x and y)`);
                     }
                     pos += found.length;
-                    if (found === 'log' && pos === run.length) {          // log10(x) / log2(x)
+                    if (found === 'log' && pos === run.length) {
                         const dm = /^(10|2)(?!\d)/.exec(s.slice(i + pos));
                         if (dm) { found = 'log' + dm[1]; i += dm[1].length; }
                     }
@@ -888,7 +898,6 @@ const Expr = (() => {
         return { fn, usesX: used.x, usesY: used.y };
     }
 
-    // Split "lhs <op> rhs".  op ∈ = ≤ ≥ < >   (returns null when no relation present)
     function splitRelation(str) {
         const s = String(str)
             .replace(/\\leqslant\b|\\leq\b|\\le\b/g, '≤').replace(/\\geqslant\b|\\geq\b|\\ge\b/g, '≥')
@@ -903,7 +912,6 @@ const Expr = (() => {
     return { compile, splitRelation, pow };
 })();
 
-/* ---------- Analysis (cached so re-renders are cheap) ---------- */
 const analysisCache = new Map();
 function cached(key, builder) {
     if (analysisCache.size > 300) analysisCache.clear();
@@ -964,13 +972,12 @@ function inequalityText(p) {
     return /[≤≥<>=]|\\le|\\ge|\\lt|\\gt/.test(p.expr) ? p.expr : `y ${INEQ_SYMBOL[p.op] || '≤'} ${p.expr}`;
 }
 
-/* ---------- Numeric sampling ---------- */
 function sampleExplicit(fn, xMin, xMax, yRange, n) {
     const f = x => { let v; try { v = fn(x, 0); } catch (e) { return NaN; } return (typeof v === 'number' && Number.isFinite(v)) ? v : NaN; };
     const paths = [];
     let cur = [], prev = null;
     const flush = () => { if (cur.length > 1) paths.push(cur); cur = []; };
-    const bisect = (good, bad) => {           // find the domain edge so curves reach it (e.g. log near 0)
+    const bisect = (good, bad) => {
         for (let k = 0; k < 40; k++) { const m = (good + bad) / 2; if (Number.isNaN(f(m))) bad = m; else good = m; }
         return { x: good, y: f(good) };
     };
@@ -981,7 +988,7 @@ function sampleExplicit(fn, xMin, xMax, yRange, n) {
             flush(); prev = { x, y }; continue;
         }
         if (prev && Number.isNaN(prev.y)) { flush(); cur.push(bisect(x, prev.x)); }
-        else if (cur.length) {                // break at vertical asymptotes (tan, 1/x …)
+        else if (cur.length) {
             const last = cur[cur.length - 1];
             if ((y > 0) !== (last.y > 0) && Math.abs(y - last.y) > yRange) flush();
         }
@@ -1015,7 +1022,7 @@ function marchingSquares(g, xMin, xMax, yMin, yMax, nx, ny) {
             const left   = b0 !== b3 ? { x: x0, y: y0 + sy * (v0 / (v0 - v3)) } : null;
             const pts = [bottom, right, top, left].filter(Boolean);
             if (pts.length === 2) segs.push(pts);
-            else if (pts.length === 4) {                       // saddle – resolve with the centre value
+            else if (pts.length === 4) {
                 const centre = (v0 + v1 + v2 + v3) / 4;
                 if ((centre > 0) === b0) { segs.push([bottom, right]); segs.push([top, left]); }
                 else { segs.push([bottom, left]); segs.push([right, top]); }
@@ -1025,7 +1032,6 @@ function marchingSquares(g, xMin, xMax, yMin, yMax, nx, ny) {
     return segs;
 }
 
-// Row-merged rectangles for shading a region defined by g(x,y) > 0 (or < 0)
 function shadeRuns(g, positive, xMin, xMax, yMin, yMax, nx, ny) {
     const sx = (xMax - xMin) / nx, sy = (yMax - yMin) / ny, runs = [];
     for (let j = 0; j < ny; j++) {
@@ -1044,7 +1050,6 @@ function shadeRuns(g, positive, xMin, xMax, yMin, yMax, nx, ny) {
     return runs;
 }
 
-/* ---------- Small helpers ---------- */
 function gridPositions(min, max, step) {
     const out = [];
     if (!(step > 0) || !(max > min)) return out;
@@ -1068,10 +1073,25 @@ function hexLuminance(hex) {
     const [r, g, b] = [m[1], m[2], m[3]].map(h => parseInt(h, 16) / 255);
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
-// "Print black" objects automatically flip to near-white on dark themes so they stay visible.
 function inkOf(color) {
     if (color && color.toLowerCase() === '#000000' && !config.transparentBg && hexLuminance(config.colorBg) < 0.4) return '#f8fafc';
     return color;
+}
+function mixHexColors(hexes) {
+    if (!hexes.length) return '#7c3aed';
+    let r = 0, g = 0, b = 0, count = 0;
+    hexes.forEach(h => {
+        const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h || '');
+        if (m) {
+            r += parseInt(m[1], 16);
+            g += parseInt(m[2], 16);
+            b += parseInt(m[3], 16);
+            count++;
+        }
+    });
+    if (!count) return '#7c3aed';
+    const toHex = n => Math.round(n / count).toString(16).padStart(2, '0');
+    return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
 }
 function mkEl(tag, attrs = {}, parent = null) {
     const el = document.createElementNS(svgNS, tag);
@@ -1081,7 +1101,6 @@ function mkEl(tag, attrs = {}, parent = null) {
 }
 const px2 = v => Math.round(clamp(v, -1e5, 1e5) * 100) / 100;
 
-/* ---------- Rich (LaTeX-ish) labels for SVG text ---------- */
 const GREEK = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', theta: 'θ', lambda: 'λ', mu: 'μ', pi: 'π', rho: 'ρ', sigma: 'σ', phi: 'φ', omega: 'ω',
     Delta: 'Δ', Omega: 'Ω', Sigma: 'Σ', Pi: 'Π', Theta: 'Θ', infty: '∞', cdot: '·', times: '×', pm: '±', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠',
     approx: '≈', rightarrow: '→', to: '→', circ: '°', degree: '°' };
@@ -1142,9 +1161,6 @@ function writeRich(parent, src, x, y, o = {}) {
     return t;
 }
 
-/* =====================================================================
-   Mode / lock rules
-   ===================================================================== */
 const isCapable = (type, mode = config.planeType) => PLANE_MODES[mode].types.includes(type);
 function isLocked(type, mode = config.planeType) {
     return config.lock.enabled && config.lock.allowed[mode][type] === false;
@@ -1154,6 +1170,40 @@ function firstAllowedType(mode = config.planeType) {
     const m = PLANE_MODES[mode];
     if (isAllowed(m.defaultType, mode)) return m.defaultType;
     return m.types.find(t => isAllowed(t, mode)) || null;
+}
+
+function readDR(prefix = 'dr') {
+    const get = id => {
+        const el = $(id);
+        if (!el) return null;
+        const raw = el.value.trim();
+        if (raw === '') return null;
+        const v = parseFloat(raw);
+        return Number.isFinite(v) ? v : null;
+    };
+    const dr = {
+        xMin: get(prefix + 'XMin'),
+        xMax: get(prefix + 'XMax'),
+        yMin: get(prefix + 'YMin'),
+        yMax: get(prefix + 'YMax')
+    };
+    if (dr.xMin === null && dr.xMax === null && dr.yMin === null && dr.yMax === null) return null;
+    return dr;
+}
+function formatDR(dr, label = '') {
+    if (!dr) return '';
+    const parts = [];
+    if (dr.xMin !== null || dr.xMax !== null) {
+        const lo = dr.xMin !== null ? fmtNum(dr.xMin) : '−∞';
+        const hi = dr.xMax !== null ? fmtNum(dr.xMax) : '+∞';
+        parts.push(`${lo} ≤ x ≤ ${hi}`);
+    }
+    if (dr.yMin !== null || dr.yMax !== null) {
+        const lo = dr.yMin !== null ? fmtNum(dr.yMin) : '−∞';
+        const hi = dr.yMax !== null ? fmtNum(dr.yMax) : '+∞';
+        parts.push(`${lo} ≤ y ≤ ${hi}`);
+    }
+    return parts.length ? `${label ? label + ': ' : ''}{${parts.join(', ')}}` : '';
 }
 
 /* =====================================================================
@@ -1174,7 +1224,6 @@ function createGridSVG(size = 520, gridIndex = 0) {
     if (bg) mkEl('rect', { x: 0, y: 0, width, height, fill: bg }, svg);
     const defs = mkEl('defs', {}, svg);
 
-    // ---- geometry ----
     const padL = 60 * k, padR = 55 * k, padT = 50 * k, padB = 50 * k;
     const availW = width - padL - padR, availH = height - padT - padB;
     const xRange = Math.max(1e-5, config.xMax - config.xMin);
@@ -1221,7 +1270,6 @@ function createGridSVG(size = 520, gridIndex = 0) {
         }
     }
 
-    // ---- axis geometry ----
     const origin = toPx(0, 0);
     const xAxisY = is1D ? offsetY : clamp(origin.y, offsetY, offsetY + plotH);
     const yAxisX = clamp(origin.x, offsetX, offsetX + plotW);
@@ -1229,7 +1277,6 @@ function createGridSVG(size = 520, gridIndex = 0) {
     const showEnd = config.arrowPosition !== 'none', showStart = config.arrowPosition === 'both';
     const ext = showEnd ? arrowPx + 3 : 0;
 
-    // ---- shading layer (below axes) ----
     const gShade = mkEl('g', { 'clip-path': `url(#${clipId})` }, svg);
 
     // ---- axes ----
@@ -1257,12 +1304,10 @@ function createGridSVG(size = 520, gridIndex = 0) {
             withArrows(yl, yStartArrow, showEnd);
         }
 
-        // tick marks
         const gTicks = mkEl('g', { stroke: config.colorAxis, 'stroke-width': Math.max(1, config.axisWidth * 0.6) }, svg);
         if (xs.length <= 250) xs.forEach(x => { const p = toPx(x); mkEl('line', { x1: px2(p.x), y1: px2(xAxisY - 4), x2: px2(p.x), y2: px2(xAxisY + 4) }, gTicks); });
         if (!is1D && ys.length <= 250) ys.forEach(y => { const p = toPx(0, y); mkEl('line', { x1: px2(yAxisX - 4), y1: px2(p.y), x2: px2(yAxisX + 4), y2: px2(p.y) }, gTicks); });
 
-        // axis titles
         const titleOpts = { size: fs * 1.15, fill: config.colorAxis, family: config.labelFontFamily, halo };
         const xt = config.xAxisLabel, yt = config.yAxisLabel;
         if (xt) writeRich(svg, xt, offsetX + plotW + ext + 7, xAxisY + fs * 0.4, { ...titleOpts, italic: /^[a-zA-Z]$/.test(xt) });
@@ -1277,17 +1322,17 @@ function createGridSVG(size = 520, gridIndex = 0) {
         const isZero = v => Math.abs(v) < 1e-9;
         const add = (str, x, y, anchor) => { const t = mkEl('text', { x: px2(x), y: px2(y), 'text-anchor': anchor }, gText); t.textContent = str; };
         gridPositions(config.xMin, config.xMax, config.xLabelStep).forEach(v => {
-            if (originInside && isZero(v)) return;
+            if (isZero(v) && (originInside || !config.showOrigin)) return;
             add(fmtNum(v), toPx(v).x, xAxisY + fs + 6, 'middle');
         });
         if (!is1D) {
             gridPositions(config.yMin, config.yMax, config.yLabelStep).forEach(v => {
-                if (originInside && isZero(v)) return;
+                if (isZero(v) && (originInside || !config.showOrigin)) return;
                 let str = fmtNum(v);
                 if (config.planeType === 'complex') str = v === 1 ? 'i' : v === -1 ? '-i' : `${str}i`;
                 add(str, yAxisX - 9, toPx(0, v).y + fs * 0.35, 'end');
             });
-            if (originInside) add('0', yAxisX - 8, xAxisY + fs + 6, 'end');
+            if (originInside && config.showOrigin) add('0', yAxisX - 8, xAxisY + fs + 6, 'end');
         }
     }
 
@@ -1315,171 +1360,256 @@ function createGridSVG(size = 520, gridIndex = 0) {
         const l = mkEl('line', { x1: px2(a.x), y1: px2(a.y), x2: px2(b.x), y2: px2(b.y), stroke: color, 'stroke-width': 2.5, 'marker-end': `url(#${id})` }, gMarks);
         if (dashed) l.setAttribute('stroke-dasharray', '6 4');
     };
-    const drawCurveEndArrows = (paths, color, dr, idPrefix, arrowMode = 'auto', effBounds = null) => {
-        if (!paths || !paths.length || arrowMode === 'none') return;
-        const bXMin = effBounds ? effBounds.xMin : config.xMin;
-        const bXMax = effBounds ? effBounds.xMax : config.xMax;
-        const bYMin = effBounds ? effBounds.yMin : config.yMin;
-        const bYMax = effBounds ? effBounds.yMax : config.yMax;
-        const leftRestricted = dr && dr.xMin !== null;
-        const rightRestricted = dr && dr.xMax !== null;
-        const yMinR = dr && dr.yMin !== null;
-        const yMaxR = dr && dr.yMax !== null;
-        const epsX = xRange * 0.02;
-        const boxTL = toPx(bXMin, bYMax), boxBR = toPx(bXMax, bYMin);
-        const drawTip = (pIn, pOut) => {
-            const a = toPx(pIn.x, pIn.y), b = toPx(pOut.x, pOut.y);
-            const dx = b.x - a.x, dy = b.y - a.y;
-            const len = Math.hypot(dx, dy);
+    const polyPath = pts => pts.map((q, i) => { const p = toPx(q.x, q.y); return `${i ? 'L' : 'M'}${px2(p.x)} ${px2(p.y)}`; }).join('');
+    const segmentsPath = segs => segs.map(s => {
+        const a = toPx(s[0].x, s[0].y), b = toPx(s[1].x, s[1].y);
+        return `M${px2(a.x)} ${px2(a.y)}L${px2(b.x)} ${px2(b.y)}`;
+    }).join('');
+    const meshRes = () => [clamp(Math.round(plotW / 2.2), 60, 240), clamp(Math.round(plotH / 2.2), 60, 240)];
+
+    const drawCurveEndArrows = (paths, color, eff, mode = 'auto') => {
+        const bLeft = toPx(eff.xMin, 0).x, bRight = toPx(eff.xMax, 0).x;
+        const bTop = toPx(0, eff.yMax).y, bBot = toPx(0, eff.yMin).y;
+        const drawTip = (tipPt, fromPt) => {
+            const a = toPx(fromPt.x, fromPt.y), b = toPx(tipPt.x, tipPt.y);
+            const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
             if (len < 1e-4) return;
             const ux = dx / len, uy = dy / len;
-            const lx = boxTL.x, rx = boxBR.x, ty = boxTL.y, by = boxBR.y;
-            let tx = b.x, tyPos = b.y;
-            if (tx < lx || tx > rx || tyPos < ty || tyPos > by) {
-                let tMin = Infinity;
-                if (Math.abs(dx) > 1e-6) {
-                    const t1 = (lx - a.x) / dx, t2 = (rx - a.x) / dx;
-                    if (t1 >= 0 && t1 <= 1 && t1 < tMin) tMin = t1;
-                    if (t2 >= 0 && t2 <= 1 && t2 < tMin) tMin = t2;
-                }
-                if (Math.abs(dy) > 1e-6) {
-                    const t3 = (ty - a.y) / dy, t4 = (by - a.y) / dy;
-                    if (t3 >= 0 && t3 <= 1 && t3 < tMin) tMin = t3;
-                    if (t4 >= 0 && t4 <= 1 && t4 < tMin) tMin = t4;
-                }
-                if (!Number.isFinite(tMin)) return;
-                tx = a.x + dx * tMin;
-                tyPos = a.y + dy * tMin;
-            }
-            const sz = 10;
-            const baseX = tx - ux * sz, baseY = tyPos - uy * sz;
-            const px = -uy * (sz * 0.45), py = ux * (sz * 0.45);
-            mkEl('path', {
-                d: `M${px2(tx)} ${px2(tyPos)}L${px2(baseX + px)} ${px2(baseY + py)}L${px2(baseX - px)} ${px2(baseY - py)}Z`,
-                fill: color, stroke: 'none'
-            }, gMarks);
+            const sz = 11, hw = 4.6;
+            const tx = b.x, ty = b.y;
+            const lx = tx - ux * sz - uy * hw, ly = ty - uy * sz + ux * hw;
+            const rx = tx - ux * sz + uy * hw, ry = ty - uy * sz - ux * hw;
+            mkEl('path', { d: `M${px2(tx)} ${px2(ty)} L${px2(lx)} ${px2(ly)} L${px2(rx)} ${px2(ry)} Z`, fill: color, stroke: 'none' }, gMarks);
         };
-        const checkEndpoint = (pts, isStart) => {
-            if (!pts || pts.length < 2) return;
-            const force = arrowMode === 'both' || (isStart && arrowMode === 'left') || (!isStart && arrowMode === 'right');
-            if (!force && arrowMode !== 'auto') return;
-            const idx = isStart ? 0 : pts.length - 1;
-            const step = isStart ? 1 : -1;
-            const pEnd = pts[idx];
-            const insideY = pEnd.y >= bYMin - 1e-6 && pEnd.y <= bYMax + 1e-6;
-            const atXEdge = isStart ? (!leftRestricted && Math.abs(pEnd.x - bXMin) <= epsX)
-                                    : (!rightRestricted && Math.abs(pEnd.x - bXMax) <= epsX);
-            if (insideY && (force || atXEdge)) {
-                const pIn = pts[Math.min(pts.length - 1, Math.max(0, idx + step * 3))];
-                drawTip(pIn, pEnd);
-                return;
-            }
-            // Exit top/bottom of effective plot bounds (grid or domain/range box)
-            const exitsTop = pEnd.y > bYMax;
-            const exitsBot = pEnd.y < bYMin;
-            if ((exitsTop && (force || !yMaxR)) || (exitsBot && (force || !yMinR))) {
-                let k = idx;
-                while (k !== (isStart ? pts.length - 1 : 0)) {
-                    const qOut = pts[k], qIn = pts[k + step];
-                    const qInOk = qIn.y >= bYMin && qIn.y <= bYMax;
-                    if (qInOk) {
-                        drawTip(qIn, qOut);
+        const insideBox = pt => pt.x >= eff.xMin - 1e-7 && pt.x <= eff.xMax + 1e-7 && pt.y >= eff.yMin - 1e-7 && pt.y <= eff.yMax + 1e-7;
+        const intersectBox = (pIn, pOut) => {
+            let t = 1;
+            const dx = pOut.x - pIn.x, dy = pOut.y - pIn.y;
+            if (pOut.y > eff.yMax && Math.abs(dy) > 1e-12) t = Math.min(t, (eff.yMax - pIn.y) / dy);
+            if (pOut.y < eff.yMin && Math.abs(dy) > 1e-12) t = Math.min(t, (eff.yMin - pIn.y) / dy);
+            if (pOut.x > eff.xMax && Math.abs(dx) > 1e-12) t = Math.min(t, (eff.xMax - pIn.x) / dx);
+            if (pOut.x < eff.xMin && Math.abs(dx) > 1e-12) t = Math.min(t, (eff.xMin - pIn.x) / dx);
+            t = clamp(t, 0, 1);
+            return { x: pIn.x + dx * t, y: pIn.y + dy * t };
+        };
+        const checkEndpoint = (pts, isStart, force) => {
+            const n = pts.length;
+            if (n < 2) return;
+            const idx = k => isStart ? k : n - 1 - k;
+            const pEnd = pts[idx(0)];
+            const pInStep = pts[idx(Math.min(4, n - 1))];
+            const pxEnd = toPx(pEnd.x, pEnd.y);
+            const atXEdge = isStart ? Math.abs(pxEnd.x - bLeft) < 3 : Math.abs(pxEnd.x - bRight) < 3;
+            const exitsTop = pEnd.y > eff.yMax, exitsBot = pEnd.y < eff.yMin;
+            const insideY = pEnd.y >= eff.yMin - 1e-7 && pEnd.y <= eff.yMax + 1e-7;
+
+            if (exitsTop || exitsBot) {
+                for (let k = 1; k < n; k++) {
+                    const q = pts[idx(k)];
+                    if (insideBox(q)) {
+                        const qPrev = pts[idx(k - 1)];
+                        const hit = intersectBox(q, qPrev);
+                        drawTip(hit, q);
                         return;
                     }
-                    k += step;
+                }
+                return;
+            }
+            if (force) {
+                drawTip(pEnd, pInStep);
+                return;
+            }
+            if (atXEdge && insideY) {
+                drawTip(pEnd, pInStep);
+                return;
+            }
+            // Steep vertical asymptote check (e.g. log(x) near x=0)
+            if (n >= 4 && insideBox(pEnd)) {
+                const a = toPx(pEnd.x, pEnd.y), b = toPx(pInStep.x, pInStep.y);
+                const slopePx = Math.abs(b.y - a.y) / Math.max(0.01, Math.abs(b.x - a.x));
+                const nearTop = Math.abs(a.y - bTop) < 35, nearBot = Math.abs(a.y - bBot) < 35;
+                if ((nearTop || nearBot) && slopePx > 2.5) {
+                    drawTip(pEnd, pInStep);
                 }
             }
-            // Catch vertical asymptotes like y = log(x) / ln(x) that stop just inside the edge while plunging steeply
-            const pNear = pts[Math.min(pts.length - 1, Math.max(0, idx + step * 4))];
-            const effYRange = Math.max(1e-5, bYMax - bYMin);
-            const steepDrop = Math.abs(pEnd.y - pNear.y) > effYRange * 0.04;
-            const slope = Math.abs(pEnd.y - pNear.y) / Math.max(1e-9, Math.abs(pEnd.x - pNear.x));
-            const avgSlope = yRange / Math.max(1e-9, xRange);
-            const nearYEdge = (!yMinR && pEnd.y < bYMin + effYRange * 0.35) || (!yMaxR && pEnd.y > bYMax - effYRange * 0.35);
-            if (steepDrop && nearYEdge && slope > avgSlope * 4) {
-                drawTip(pNear, pEnd);
-            }
         };
-        checkEndpoint(paths[0], true);
-        checkEndpoint(paths[paths.length - 1], false);
+        paths.forEach(pts => {
+            if (pts.length < 2) return;
+            const first = pts[0], last = pts[pts.length - 1];
+            const firstIn = first.x >= eff.xMin - 1e-7 && first.x <= eff.xMax + 1e-7;
+            const lastIn = last.x >= eff.xMin - 1e-7 && last.x <= eff.xMax + 1e-7;
+            if (mode === 'auto' || mode === 'both' || mode === 'left') {
+                if (firstIn || mode !== 'auto') checkEndpoint(pts, true, mode === 'both' || mode === 'left');
+            }
+            if (mode === 'auto' || mode === 'both' || mode === 'right') {
+                if (lastIn || mode !== 'auto') checkEndpoint(pts, false, mode === 'both' || mode === 'right');
+            }
+        });
     };
-    const polyPath = pts => pts.map((q, i) => { const c = toPx(q.x, q.y); return `${i ? 'L' : 'M'}${px2(c.x)} ${px2(c.y)}`; }).join('');
-    const segmentsPath = segs => segs.map(([a, b]) => { const p1 = toPx(a.x, a.y), p2 = toPx(b.x, b.y); return `M${px2(p1.x)} ${px2(p1.y)}L${px2(p2.x)} ${px2(p2.y)}`; }).join('');
-    const meshRes = () => [clamp(Math.round(plotW / 3.2), 60, 150), clamp(Math.round(plotH / 3.2), 60, 150)];
 
-    let oneDStack = 0;
     const visible = config.hidePlots ? [] : plots.filter(p => p.visible !== false && isCapable(p.type) &&
         (config.layoutMode === 'single' || p.target === 'all' || p.target === gridIndex));
 
+    const makeBoxClip = (box, suffix) => {
+        const cx0 = box.xMin !== null ? Math.max(config.xMin, box.xMin) : config.xMin;
+        const cx1 = box.xMax !== null ? Math.min(config.xMax, box.xMax) : config.xMax;
+        const cy0 = box.yMin !== null ? Math.max(config.yMin, box.yMin) : config.yMin;
+        const cy1 = box.yMax !== null ? Math.min(config.yMax, box.yMax) : config.yMax;
+        if (cx1 <= cx0 || cy1 <= cy0) return null;
+        const pTL = toPx(cx0, cy1), pBR = toPx(cx1, cy0);
+        const cid = `clip-${pid}-${suffix}`;
+        const cp = mkEl('clipPath', { id: cid }, defs);
+        mkEl('rect', { x: px2(pTL.x), y: px2(pTL.y), width: px2(pBR.x - pTL.x), height: px2(pBR.y - pTL.y) }, cp);
+        return cid;
+    };
+
+    // System intersection shading
+    const ineqPlots = visible.filter(p => p.type === 'inequality');
+    let useIntersection = false;
+    if (config.shadeIntersectionOnly && ineqPlots.length >= 2) {
+        const compiled = [];
+        try {
+            ineqPlots.forEach(p => {
+                const a = analyzeInequality(p);
+                const dr = p.dr || {};
+                const sdr = p.shadeDr || {};
+                const xMin = (dr.xMin !== null && dr.xMin !== undefined && sdr.xMin !== null && sdr.xMin !== undefined) ? Math.max(dr.xMin, sdr.xMin) : (sdr.xMin ?? dr.xMin ?? null);
+                const xMax = (dr.xMax !== null && dr.xMax !== undefined && sdr.xMax !== null && sdr.xMax !== undefined) ? Math.min(dr.xMax, sdr.xMax) : (sdr.xMax ?? dr.xMax ?? null);
+                const yMin = (dr.yMin !== null && dr.yMin !== undefined && sdr.yMin !== null && sdr.yMin !== undefined) ? Math.max(dr.yMin, sdr.yMin) : (sdr.yMin ?? dr.yMin ?? null);
+                const yMax = (dr.yMax !== null && dr.yMax !== undefined && sdr.yMax !== null && sdr.yMax !== undefined) ? Math.min(dr.yMax, sdr.yMax) : (sdr.yMax ?? dr.yMax ?? null);
+                compiled.push({ a, xMin, xMax, yMin, yMax, color: inkOf(p.color) });
+            });
+            useIntersection = true;
+            const [nx, ny] = meshRes();
+            const sx = (config.xMax - config.xMin) / nx, sy = (config.yMax - config.yMin) / ny;
+            const runs = [];
+            for (let j = 0; j < ny; j++) {
+                const yc = config.yMin + (j + 0.5) * sy;
+                let start = -1;
+                for (let i = 0; i <= nx; i++) {
+                    let inside = false;
+                    if (i < nx) {
+                        const xc = config.xMin + (i + 0.5) * sx;
+                        inside = compiled.every(item => {
+                            if (item.xMin !== null && xc < item.xMin) return false;
+                            if (item.xMax !== null && xc > item.xMax) return false;
+                            if (item.yMin !== null && yc < item.yMin) return false;
+                            if (item.yMax !== null && yc > item.yMax) return false;
+                            try {
+                                if (item.a.kind === 'explicit') {
+                                    const fy = item.a.fn(xc, 0);
+                                    if (!Number.isFinite(fy)) return false;
+                                    return item.a.above ? yc > fy : yc < fy;
+                                }
+                                const v = item.a.g(xc, yc);
+                                if (!Number.isFinite(v)) return false;
+                                return item.a.positive ? v > 0 : v < 0;
+                            } catch (e) { return false; }
+                        });
+                    }
+                    if (inside && start < 0) start = i;
+                    else if (!inside && start >= 0) {
+                        runs.push({ x0: config.xMin + start * sx, x1: config.xMin + i * sx, y0: config.yMin + j * sy, y1: config.yMin + (j + 1) * sy });
+                        start = -1;
+                    }
+                }
+            }
+            if (runs.length) {
+                const mixCol = mixHexColors(compiled.map(c => c.color));
+                const d = runs.map(r => {
+                    const tl = toPx(r.x0, r.y1), br = toPx(r.x1, r.y0);
+                    return `M${px2(tl.x)} ${px2(tl.y)}h${px2(br.x - tl.x)}v${px2(br.y - tl.y + 0.6)}h${px2(tl.x - br.x)}z`;
+                }).join('');
+                mkEl('path', { d, fill: mixCol, 'fill-opacity': 0.28, stroke: 'none' }, gShade);
+            }
+        } catch (err) {
+            console.warn('Intersection shading failed, falling back:', err);
+            useIntersection = false;
+        }
+    }
+
+    let oneDStack = 0;
     visible.forEach(p => {
         const color = inkOf(p.color);
         try {
-            // Compute per-object clip & sampling bounds when domain/range restrictions are set
-            const hasDR = (p.type === 'function' || p.type === 'inequality') && p.dr &&
-                (p.dr.xMin !== null || p.dr.xMax !== null || p.dr.yMin !== null || p.dr.yMax !== null);
-            const effXMin = hasDR && p.dr.xMin !== null ? Math.max(config.xMin, p.dr.xMin) : config.xMin;
-            const effXMax = hasDR && p.dr.xMax !== null ? Math.min(config.xMax, p.dr.xMax) : config.xMax;
-            const effYMin = hasDR && p.dr.yMin !== null ? Math.max(config.yMin, p.dr.yMin) : config.yMin;
-            const effYMax = hasDR && p.dr.yMax !== null ? Math.min(config.yMax, p.dr.yMax) : config.yMax;
-            let objCurveParent = gCurves, objShadeParent = gShade;
-            if (hasDR) {
-                if (effXMax < effXMin || effYMax < effYMin) return;
-                const tl = toPx(effXMin, effYMax), br = toPx(effXMax, effYMin);
-                const drClipId = `dr-${pid}-${p.id}`;
-                const drClip = mkEl('clipPath', { id: drClipId }, defs);
-                mkEl('rect', { x: px2(tl.x - 1), y: px2(tl.y - 1), width: px2(Math.max(0, br.x - tl.x + 2)), height: px2(Math.max(0, br.y - tl.y + 2)) }, drClip);
-                objCurveParent = mkEl('g', { 'clip-path': `url(#${drClipId})` }, gCurves);
-                objShadeParent = mkEl('g', { 'clip-path': `url(#${drClipId})` }, gShade);
+            let eff = { xMin: config.xMin, xMax: config.xMax, yMin: config.yMin, yMax: config.yMax };
+            let objCurveParent = gCurves;
+            let objShadeParent = gShade;
+            if (p.dr) {
+                eff = {
+                    xMin: p.dr.xMin !== null ? Math.max(config.xMin, p.dr.xMin) : config.xMin,
+                    xMax: p.dr.xMax !== null ? Math.min(config.xMax, p.dr.xMax) : config.xMax,
+                    yMin: p.dr.yMin !== null ? Math.max(config.yMin, p.dr.yMin) : config.yMin,
+                    yMax: p.dr.yMax !== null ? Math.min(config.yMax, p.dr.yMax) : config.yMax
+                };
+                const cid = makeBoxClip(p.dr, `dr-${p.id}`);
+                if (cid) {
+                    objCurveParent = mkEl('g', { 'clip-path': `url(#${cid})`, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, gCurves);
+                    objShadeParent = mkEl('g', { 'clip-path': `url(#${cid})` }, gShade);
+                }
+            }
+            if (p.type === 'inequality' && p.shadeDr) {
+                const merged = {
+                    xMin: p.shadeDr.xMin !== null ? Math.max(eff.xMin, p.shadeDr.xMin) : eff.xMin,
+                    xMax: p.shadeDr.xMax !== null ? Math.min(eff.xMax, p.shadeDr.xMax) : eff.xMax,
+                    yMin: p.shadeDr.yMin !== null ? Math.max(eff.yMin, p.shadeDr.yMin) : eff.yMin,
+                    yMax: p.shadeDr.yMax !== null ? Math.min(eff.yMax, p.shadeDr.yMax) : eff.yMax
+                };
+                const scid = makeBoxClip(merged, `sdr-${p.id}`);
+                if (scid) objShadeParent = mkEl('g', { 'clip-path': `url(#${scid})` }, gShade);
             }
 
             if (p.type === 'function') {
                 const a = analyzeEquation(p.expr);
                 if (a.kind === 'explicit') {
-                    const paths = sampleExplicit(a.fn, effXMin, effXMax, yRange, clamp(Math.round(plotW * 1.5), 300, 1400));
-                    if (paths.length) mkEl('path', { d: paths.map(polyPath).join(' '), stroke: color, 'stroke-width': 2.5 }, objCurveParent);
-                    if (p.endArrows) drawCurveEndArrows(paths, color, p.dr, `fa-${pid}-${p.id}`, p.endArrowMode || 'auto', { xMin: effXMin, xMax: effXMax, yMin: effYMin, yMax: effYMax });
+                    const paths = sampleExplicit(a.fn, eff.xMin, eff.xMax, yRange, clamp(Math.round(plotW * 1.5), 300, 1400));
+                    if (paths.length) {
+                        mkEl('path', { d: paths.map(polyPath).join(' '), stroke: color, 'stroke-width': 2.5 }, objCurveParent);
+                        if (p.endArrows !== false) drawCurveEndArrows(paths, color, eff, p.endArrowMode || 'auto');
+                    }
                 } else if (a.kind === 'vertical') {
-                    if (a.x0 >= effXMin && a.x0 <= effXMax) {
-                        const t = toPx(a.x0, effYMax), b = toPx(a.x0, effYMin);
+                    if (a.x0 >= eff.xMin && a.x0 <= eff.xMax) {
+                        const t = toPx(a.x0, eff.yMax), b = toPx(a.x0, eff.yMin);
                         mkEl('line', { x1: px2(t.x), y1: px2(t.y), x2: px2(b.x), y2: px2(b.y), stroke: color, 'stroke-width': 2.5 }, objCurveParent);
-                        if (p.endArrows && (p.endArrowMode || 'auto') !== 'none') {
-                            const vMode = p.endArrowMode || 'auto';
-                            const showTop = vMode === 'both' || vMode === 'right' || (vMode === 'auto' && !(p.dr && p.dr.yMax !== null));
-                            const showBot = vMode === 'both' || vMode === 'left'  || (vMode === 'auto' && !(p.dr && p.dr.yMin !== null));
-                            const drawVTip = (tip, dir) => {
-                                const sz = 10, hy = tip.y + dir * sz;
-                                mkEl('path', { d: `M${px2(tip.x)} ${px2(tip.y)}L${px2(tip.x - sz * 0.5)} ${px2(hy)}L${px2(tip.x + sz * 0.5)} ${px2(hy)}Z`, fill: color, stroke: 'none' }, gMarks);
-                            };
-                            if (showTop) drawVTip({ x: t.x, y: Math.max(view.top + 2, t.y) }, 1);
-                            if (showBot) drawVTip({ x: b.x, y: Math.min(view.bottom - 2, b.y) }, -1);
+                        if (p.endArrows !== false) {
+                            const sz = 11, hw = 4.6;
+                            mkEl('path', { d: `M${px2(t.x)} ${px2(t.y)} L${px2(t.x - hw)} ${px2(t.y + sz)} L${px2(t.x + hw)} ${px2(t.y + sz)} Z`, fill: color }, gMarks);
+                            mkEl('path', { d: `M${px2(b.x)} ${px2(b.y)} L${px2(b.x - hw)} ${px2(b.y - sz)} L${px2(b.x + hw)} ${px2(b.y - sz)} Z`, fill: color }, gMarks);
                         }
                     }
                 } else {
                     const [nx, ny] = meshRes();
-                    const segs = marchingSquares(a.g, effXMin, effXMax, effYMin, effYMax, nx, ny);
+                    const segs = marchingSquares(a.g, eff.xMin, eff.xMax, eff.yMin, eff.yMax, nx, ny);
                     if (segs.length) mkEl('path', { d: segmentsPath(segs), stroke: color, 'stroke-width': 2.5 }, objCurveParent);
                 }
             } else if (p.type === 'inequality') {
                 const a = analyzeInequality(p);
                 const dash = a.strict ? '7 5' : null;
                 if (a.kind === 'explicit') {
-                    const paths = sampleExplicit(a.fn, effXMin, effXMax, yRange, clamp(Math.round(plotW * 1.5), 300, 1400));
-                    const edgeY = a.above ? view.top - 4 : view.bottom + 4;
-                    paths.forEach(pts => {
-                        const first = toPx(pts[0].x, pts[0].y), last = toPx(pts[pts.length - 1].x, pts[pts.length - 1].y);
-                        mkEl('path', { d: `M${px2(first.x)} ${px2(edgeY)}L${polyPath(pts).slice(1)}L${px2(last.x)} ${px2(edgeY)}Z`, fill: color, 'fill-opacity': 0.16, stroke: 'none' }, objShadeParent);
-                    });
-                    if (paths.length) { const l = mkEl('path', { d: paths.map(polyPath).join(' '), stroke: color, 'stroke-width': 2.5 }, objCurveParent); if (dash) l.setAttribute('stroke-dasharray', dash); }
-                    if (p.endArrows) drawCurveEndArrows(paths, color, p.dr, `ia-${pid}-${p.id}`, p.endArrowMode || 'auto', { xMin: effXMin, xMax: effXMax, yMin: effYMin, yMax: effYMax });
+                    const paths = sampleExplicit(a.fn, eff.xMin, eff.xMax, yRange, clamp(Math.round(plotW * 1.5), 300, 1400));
+                    if (!useIntersection) {
+                        const edgeY = a.above ? view.top - 4 : view.bottom + 4;
+                        paths.forEach(pts => {
+                            const first = toPx(pts[0].x, pts[0].y), last = toPx(pts[pts.length - 1].x, pts[pts.length - 1].y);
+                            mkEl('path', { d: `M${px2(first.x)} ${px2(edgeY)}L${polyPath(pts).slice(1)}L${px2(last.x)} ${px2(edgeY)}Z`, fill: color, 'fill-opacity': 0.16, stroke: 'none' }, objShadeParent);
+                        });
+                    }
+                    if (paths.length) {
+                        const l = mkEl('path', { d: paths.map(polyPath).join(' '), stroke: color, 'stroke-width': 2.5 }, objCurveParent);
+                        if (dash) l.setAttribute('stroke-dasharray', dash);
+                        if (p.endArrows !== false) drawCurveEndArrows(paths, color, eff, p.endArrowMode || 'auto');
+                    }
                 } else {
                     const [nx, ny] = meshRes();
-                    const runs = shadeRuns(a.g, a.positive, effXMin, effXMax, effYMin, effYMax, nx, ny);
-                    if (runs.length) {
-                        const d = runs.map(r => { const tl = toPx(r.x0, r.y1), br = toPx(r.x1, r.y0);
-                            return `M${px2(tl.x)} ${px2(tl.y)}h${px2(br.x - tl.x)}v${px2(br.y - tl.y + 0.6)}h${px2(tl.x - br.x)}z`; }).join('');
-                        mkEl('path', { d, fill: color, 'fill-opacity': 0.16, stroke: 'none' }, objShadeParent);
+                    if (!useIntersection) {
+                        const runs = shadeRuns(a.g, a.positive, config.xMin, config.xMax, config.yMin, config.yMax, nx, ny);
+                        if (runs.length) {
+                            const d = runs.map(r => { const tl = toPx(r.x0, r.y1), br = toPx(r.x1, r.y0);
+                                return `M${px2(tl.x)} ${px2(tl.y)}h${px2(br.x - tl.x)}v${px2(br.y - tl.y + 0.6)}h${px2(tl.x - br.x)}z`; }).join('');
+                            mkEl('path', { d, fill: color, 'fill-opacity': 0.16, stroke: 'none' }, objShadeParent);
+                        }
                     }
-                    const segs = marchingSquares(a.g, effXMin, effXMax, effYMin, effYMax, nx, ny);
+                    const segs = marchingSquares(a.g, eff.xMin, eff.xMax, eff.yMin, eff.yMax, nx, ny);
                     if (segs.length) { const l = mkEl('path', { d: segmentsPath(segs), stroke: color, 'stroke-width': 2.5 }, objCurveParent); if (dash) l.setAttribute('stroke-dasharray', dash); }
                 }
             } else if (p.type === 'point') {
@@ -1518,10 +1648,10 @@ function createGridSVG(size = 520, gridIndex = 0) {
                 } else if (op === 'gt' || op === 'gte') { from = toPx(p.a).x; to = view.right; leftOpen = op === 'gt'; rightOpen = false; }
                 else { from = view.left; to = toPx(p.a).x; rightOpen = op === 'lt'; leftOpen = false; }
                 from = clamp(from, view.left, view.right); to = clamp(to, view.left, view.right);
-                const R = 6.5, drawFrom = from + (leftOpen ? R : 0), drawTo = to - (rightOpen ? R : 0);   // open ends leave room for the hollow circle
+                const R = 6.5, drawFrom = from + (leftOpen ? R : 0), drawTo = to - (rightOpen ? R : 0);
                 if (drawTo > drawFrom) mkEl('line', { x1: px2(drawFrom), y1: px2(y0), x2: px2(drawTo), y2: px2(y0), stroke: color, 'stroke-width': 5, 'stroke-linecap': 'butt' }, gMarks);
                 const ray = !isInterval;
-                if (ray) {      // little arrowhead showing the ray continues
+                if (ray) {
                     const dir = (op === 'gt' || op === 'gte') ? 1 : -1, edge = dir === 1 ? view.right : view.left;
                     mkEl('path', { d: `M${px2(edge + dir * 10)} ${px2(y0)}L${px2(edge)} ${px2(y0 - 6.5)}L${px2(edge)} ${px2(y0 + 6.5)}z`, fill: color }, gMarks);
                 }
@@ -1532,14 +1662,10 @@ function createGridSVG(size = 520, gridIndex = 0) {
         } catch (err) { console.warn('Could not draw object:', p, err); }
     });
 
-    // geometry for hover read-out
     svg.__geom = { width, height, offsetX, offsetY, plotW, plotH, is1D, xRange, yRange };
     return svg;
 }
 
-/* =====================================================================
-   Toasts & small UI helpers
-   ===================================================================== */
 function toast(msg, kind = 'info') {
     const host = $('toastHost');
     if (!host) return;
@@ -1557,9 +1683,6 @@ function showPlotError(msg) {
     el.classList.toggle('hidden', !msg);
 }
 
-/* =====================================================================
-   Rendering
-   ===================================================================== */
 function render() {
     const container = $('gridGridContainer');
     const wrapper = $('svgContainerWrapper');
@@ -1655,9 +1778,6 @@ function applyZoom() {
     wrapper.style.zoom = z;
 }
 
-/* =====================================================================
-   Mode lock system
-   ===================================================================== */
 function setLockEnabled(on) {
     config.lock.enabled = !!on;
     refreshPlotControls(); updateStatus();
@@ -1669,7 +1789,7 @@ function setLockRule(type, locked) {
 }
 function setAllLocks(locked) {
     PLANE_MODES[config.planeType].types.forEach(t => { config.lock.allowed[config.planeType][t] = !locked; });
-    if (locked && !config.lock.enabled) { config.lock.enabled = true; }
+    if (locked && !config.lock.enabled) config.lock.enabled = true;
     refreshPlotControls(); updateStatus();
 }
 
@@ -1683,7 +1803,6 @@ function refreshPlotControls() {
     const mode = PLANE_MODES[config.planeType];
     if (!isAllowed(selectedPlotType)) selectedPlotType = firstAllowedType();
 
-    // type selector
     const bar = $('plotTypeBar');
     bar.innerHTML = '';
     mode.types.forEach(t => {
@@ -1700,15 +1819,15 @@ function refreshPlotControls() {
         bar.appendChild(btn);
     });
 
-    // input panels
     ['point', 'function', 'inequality', 'inequality1d', 'complex', 'vector'].forEach(t => {
         const div = $(`inputs-${t}`);
         if (div) div.classList.toggle('hidden', t !== selectedPlotType);
     });
     const drSec = $('domainRangeSection');
-    if (drSec) drSec.classList.toggle('hidden', selectedPlotType !== 'function' && selectedPlotType !== 'inequality');
+    if (drSec) drSec.classList.toggle('hidden', !(selectedPlotType === 'function' || selectedPlotType === 'inequality'));
+    const shSec = $('shadeDomainRangeSection');
+    if (shSec) shSec.classList.toggle('hidden', selectedPlotType !== 'inequality');
 
-    // lock panel
     const toggle = $('lockToggle');
     toggle.checked = config.lock.enabled;
     $('lockIcon').className = `fa-solid ${config.lock.enabled ? 'fa-lock text-amber-400' : 'fa-lock-open text-slate-500'} text-[11px]`;
@@ -1730,7 +1849,6 @@ function refreshPlotControls() {
         list.appendChild(lab);
     });
 
-    // add button & notice
     const none = selectedPlotType === null;
     const addBtn = $('addPlotBtn');
     addBtn.disabled = none;
@@ -1739,7 +1857,6 @@ function refreshPlotControls() {
     $('plotInputs').classList.toggle('hidden', none);
     $('colorSection').classList.toggle('hidden', none);
 
-    // worksheet target grid
     const tg = $('targetGridGroup');
     const ws = config.layoutMode === 'worksheet';
     tg.classList.toggle('hidden', !ws);
@@ -1749,6 +1866,7 @@ function refreshPlotControls() {
         for (let i = 0; i < config.gridCount; i++) sel.insertAdjacentHTML('beforeend', `<option value="${i}">Grid ${i + 1} only</option>`);
         sel.value = [...sel.options].some(o => o.value === prev) ? prev : 'all';
     }
+    updateArrowModeOptions();
     refreshPreview();
 }
 
@@ -1760,9 +1878,6 @@ function setPlotType(type) {
     refreshPlotControls();
 }
 
-/* =====================================================================
-   Plane mode / presets / grid inputs
-   ===================================================================== */
 function setPlaneType(type) {
     if (!PLANE_MODES[type]) return;
     const prev = config.planeType;
@@ -1833,16 +1948,13 @@ function setTheme(t) {
     syncInputs(); render();
 }
 
-/* =====================================================================
-   Sync DOM inputs from config
-   ===================================================================== */
 function syncInputs() {
     const set = (id, v) => { const el = $(id); if (!el) return; if (el.type === 'checkbox') el.checked = !!v; else el.value = v; };
     ['xMin', 'xMax', 'xStep', 'xLabelStep', 'yMin', 'yMax', 'yStep', 'yLabelStep',
         'xAxisLabel', 'yAxisLabel', 'arrowPosition', 'arrowStyle', 'arrowSize',
         'colorBg', 'colorAxis', 'colorGrid', 'colorMinor', 'gridType', 'subdivisions',
         'fontFamily', 'labelFontFamily', 'fontSize', 'axisWidth', 'gridWidth', 'wsTitle', 'wsSubtitle'].forEach(id => set(id, config[id]));
-    ['keepSquareCells', 'transparentBg', 'showAxes', 'showNumbers', 'hidePlots'].forEach(id => set(id, config[id]));
+    ['keepSquareCells', 'transparentBg', 'showAxes', 'showNumbers', 'showOrigin', 'hidePlots', 'shadeIntersectionOnly'].forEach(id => set(id, config[id]));
     ['xMin', 'xMax', 'xStep', 'xLabelStep', 'yMin', 'yMax', 'yStep', 'yLabelStep'].forEach(id => { $(id).style.borderColor = ''; });
     $('zoomSelect').value = config.zoom;
     $('wsTitleText').textContent = config.wsTitle;
@@ -1850,9 +1962,6 @@ function syncInputs() {
     ['fontSizeVal', 'axisWidthVal', 'gridWidthVal'].forEach(id => { const src = id.replace('Val', ''); $(id).textContent = config[src]; });
 }
 
-/* =====================================================================
-   Colors
-   ===================================================================== */
 function setPlotColor(color, el = null) {
     selectedColor = color;
     document.querySelectorAll('.color-swatch-btn').forEach(b => {
@@ -1864,9 +1973,6 @@ function setPlotColor(color, el = null) {
     $('colorNameDisplay').textContent = `${COLOR_NAMES[color.toLowerCase()] || 'Custom'} (${color})`;
 }
 
-/* =====================================================================
-   LaTeX preview & labels
-   ===================================================================== */
 function toKatex(s) {
     return String(s)
         .replace(/(^|[^\\a-zA-Z])(sin|cos|tan|cot|sec|csc|log|ln|exp|arcsin|arccos|arctan)(?![a-zA-Z])/g, '$1\\$2')
@@ -1930,276 +2036,238 @@ function validateField(which) {
 function updateArrowModeOptions() {
     const sel = $('endArrowMode');
     if (!sel) return;
-    let canLeft = true, canRight = true;
+    let leftFinite = false, rightFinite = false;
     try {
-        if (selectedPlotType === 'function' || selectedPlotType === 'inequality') {
-            const expr = selectedPlotType === 'function' ? $('funcExpr').value.trim() : $('ineqExpr').value.trim();
-            if (expr) {
-                const a = selectedPlotType === 'function' ? analyzeEquation(expr) : analyzeInequality({ expr, op: $('ineqOp').value });
-                if (a.kind === 'explicit') {
-                    const yRange = Math.max(1e-5, config.yMax - config.yMin);
-                    const xRange = Math.max(1e-5, config.xMax - config.xMin);
-                    const paths = sampleExplicit(a.fn, config.xMin, config.xMax, yRange, 240);
-                    if (paths.length) {
-                        const firstPts = paths[0], lastPts = paths[paths.length - 1];
-                        const pL = firstPts[0], pR = lastPts[lastPts.length - 1];
-                        const epsX = xRange * 0.02;
-                        const isFiniteStop = (pts, isStart) => {
-                            const idx = isStart ? 0 : pts.length - 1;
-                            const step = isStart ? 1 : -1;
-                            const pEnd = pts[idx];
-                            const atXEdge = isStart ? Math.abs(pEnd.x - config.xMin) <= epsX : Math.abs(pEnd.x - config.xMax) <= epsX;
-                            const exitsY = pEnd.y > config.yMax || pEnd.y < config.yMin;
-                            if (atXEdge || exitsY) return false;
-                            const pNear = pts[Math.min(pts.length - 1, Math.max(0, idx + step * 4))];
-                            const steepDrop = Math.abs(pEnd.y - pNear.y) > yRange * 0.04;
-                            const slope = Math.abs(pEnd.y - pNear.y) / Math.max(1e-9, Math.abs(pEnd.x - pNear.x));
-                            const avgSlope = yRange / Math.max(1e-9, xRange);
-                            const nearYEdge = pEnd.y < config.yMin + yRange * 0.35 || pEnd.y > config.yMax - yRange * 0.35;
-                            return !(steepDrop && nearYEdge && slope > avgSlope * 4);
-                        };
-                        if (isFiniteStop(firstPts, true)) canLeft = false;
-                        if (isFiniteStop(lastPts, false)) canRight = false;
-                    }
+        let a = null;
+        if (selectedPlotType === 'function') {
+            const v = $('funcExpr').value.trim();
+            if (v) a = analyzeEquation(v);
+        } else if (selectedPlotType === 'inequality') {
+            const v = $('ineqExpr').value.trim();
+            if (v) a = analyzeInequality({ expr: v, op: $('ineqOp').value });
+        }
+        if (a && a.kind === 'explicit') {
+            const dr = readDR('dr');
+            const xMin = dr && dr.xMin !== null ? dr.xMin : config.xMin;
+            const xMax = dr && dr.xMax !== null ? dr.xMax : config.xMax;
+            const yRange = Math.max(1e-5, config.yMax - config.yMin);
+            const paths = sampleExplicit(a.fn, xMin, xMax, yRange, 200);
+            if (paths.length) {
+                const first = paths[0][0];
+                const lastPath = paths[paths.length - 1];
+                const last = lastPath[lastPath.length - 1];
+                if (first.x > xMin + (xMax - xMin) * 0.01 && Math.abs(first.y) < 1e4) {
+                    const fNext = paths[0][Math.min(3, paths[0].length - 1)];
+                    const slope = Math.abs(fNext.y - first.y) / Math.max(1e-5, Math.abs(fNext.x - first.x));
+                    if (slope < 20) leftFinite = true;
+                }
+                if (last.x < xMax - (xMax - xMin) * 0.01 && Math.abs(last.y) < 1e4) {
+                    const lPrev = lastPath[Math.max(0, lastPath.length - 4)];
+                    const slope = Math.abs(last.y - lPrev.y) / Math.max(1e-5, Math.abs(last.x - lPrev.x));
+                    if (slope < 20) rightFinite = true;
                 }
             }
         }
     } catch (e) {}
-
-    const setOpt = (val, show) => {
-        const opt = [...sel.options].find(o => o.value === val);
-        if (!opt) return;
-        opt.hidden = !show;
-        opt.disabled = !show;
-    };
-    setOpt('both', canLeft && canRight);
-    setOpt('left', canLeft);
-    setOpt('right', canRight);
-    if (sel.options[sel.selectedIndex] && sel.options[sel.selectedIndex].disabled) {
-        sel.value = 'auto';
-    }
+    [...sel.options].forEach(o => {
+        if (o.value === 'both') o.hidden = leftFinite || rightFinite;
+        else if (o.value === 'left') o.hidden = leftFinite;
+        else if (o.value === 'right') o.hidden = rightFinite;
+        else o.hidden = false;
+    });
+    const curOpt = sel.options[sel.selectedIndex];
+    if (curOpt && curOpt.hidden) sel.value = 'auto';
 }
 
-/* =====================================================================
-   Tabs, layout & plot CRUD
-   ===================================================================== */
+function numField(id, label) {
+    const raw = $(id).value.trim(), v = parseFloat(raw);
+    if (raw === '' || !Number.isFinite(v)) throw new Error(`Enter a valid number for ${label}`);
+    return v;
+}
+function buildPlot() {
+    switch (selectedPlotType) {
+        case 'function': {
+            const expr = $('funcExpr').value.trim();
+            analyzeEquation(expr);
+            return { type: 'function', expr, dr: readDR('dr'), endArrows: $('showEndArrows').checked, endArrowMode: $('endArrowMode').value };
+        }
+        case 'inequality': {
+            const p = { type: 'inequality', expr: $('ineqExpr').value.trim(), op: $('ineqOp').value, dr: readDR('dr'), shadeDr: readDR('shDr'), endArrows: $('showEndArrows').checked, endArrowMode: $('endArrowMode').value };
+            analyzeInequality(p);
+            return p;
+        }
+        case 'point': {
+            const x = numField('ptX', 'X'), y = config.planeType === 'numberline' ? 0 : numField('ptY', 'Y');
+            return { type: 'point', x, y, label: $('ptLabel').value.trim() };
+        }
+        case 'complex': {
+            const re = numField('cplxRe', 'Re'), im = numField('cplxIm', 'Im');
+            return { type: 'complex', re, im, label: $('cplxLabel').value.trim(),
+                vector: $('cplxVector').checked, modulus: $('cplxModulus').checked, conjugate: $('cplxConjugate').checked };
+        }
+        case 'vector': {
+            const p = { type: 'vector', x1: numField('vecX1', 'X0'), y1: numField('vecY1', 'Y0'), x2: numField('vecX2', 'X1'), y2: numField('vecY2', 'Y1'), label: $('vecLabel').value.trim() };
+            if (p.x1 === p.x2 && p.y1 === p.y2) throw new Error('A vector needs different start and end points');
+            return p;
+        }
+        case 'inequality1d': {
+            const a = numField('ineq1dA', 'a'), op = $('ineq1dType').value;
+            const p = { type: 'inequality1d', a, b: a, op };
+            if (op.startsWith('interval')) { p.b = numField('ineq1dB', 'b'); if (p.a === p.b) throw new Error('Interval ends must be different'); }
+            return p;
+        }
+    }
+    throw new Error('Nothing to plot');
+}
+
+function describePlot(p) {
+    switch (p.type) {
+        case 'function': return p.expr + (p.dr ? ' ' + formatDR(p.dr) : '');
+        case 'inequality': return inequalityText(p) + (p.dr ? ' ' + formatDR(p.dr) : '') + (p.shadeDr ? ' ' + formatDR(p.shadeDr, 'shade') : '');
+        case 'point': return config.planeType === 'numberline' ? `x = ${fmtNum(p.x)}` : `(${fmtNum(p.x)}, ${fmtNum(p.y)})`;
+        case 'complex': return `z = ${fmtComplex(p.re, p.im)}`;
+        case 'vector': return `(${fmtNum(p.x1)}, ${fmtNum(p.y1)}) → (${fmtNum(p.x2)}, ${fmtNum(p.y2)})`;
+        case 'inequality1d': return INEQ1D_TEX[p.op].replace('a', fmtNum(p.a)).replace('b', fmtNum(p.b)).replace(/\\ge/g, '≥').replace(/\\le/g, '≤');
+    }
+    return p.type;
+}
+
+function clearDomainRangeInputs() {
+    ['drXMin', 'drXMax', 'drYMin', 'drYMax'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+    updateArrowModeOptions();
+}
+function clearShadeDomainRangeInputs() {
+    ['shDrXMin', 'shDrXMax', 'shDrYMin', 'shDrYMax'].forEach(id => { const el = $(id); if (el) el.value = ''; });
+}
+function setFuncPreset(expr) {
+    $('funcExpr').value = expr;
+    validateField('func');
+    refreshPreview();
+}
+function addPlotElement() {
+    showPlotError('');
+    let p;
+    try { p = buildPlot(); } catch (e) { showPlotError(e.message); return; }
+    p.id = ++plotIdSeq;
+    p.color = selectedColor;
+    p.visible = true;
+    p.target = config.layoutMode === 'worksheet' && $('targetGrid').value !== 'all' ? parseInt($('targetGrid').value, 10) : 'all';
+    plots.push(p);
+    if (p.type === 'point') { counters.point++; autoLabel('point'); }
+    if (p.type === 'complex') { counters.complex++; autoLabel('complex'); }
+    render();
+    toast('Plotted object', 'ok');
+}
+function removePlot(id) {
+    plots = plots.filter(p => p.id !== id);
+    render();
+}
+function togglePlot(id) {
+    const p = plots.find(x => x.id === id);
+    if (p) { p.visible = p.visible === false; render(); }
+}
+function clearAllPlots() {
+    plots = [];
+    render();
+}
+function renderPlotList() {
+    const list = $('plotList');
+    const active = plots.filter(p => isCapable(p.type));
+    const hiddenCount = plots.length - active.length;
+    $('plotCount').textContent = active.length;
+    const note = $('hiddenPlotsNote');
+    note.classList.toggle('hidden', hiddenCount === 0);
+    note.textContent = hiddenCount ? `${hiddenCount} object${hiddenCount === 1 ? '' : 's'} from other plane modes hidden.` : '';
+    list.innerHTML = '';
+    if (!active.length) {
+        list.innerHTML = '<div class="text-[11px] text-slate-500 text-center py-3 bg-slate-900/40 rounded-lg border border-dashed border-slate-800">No objects plotted yet.</div>';
+        return;
+    }
+    active.forEach(p => {
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs ${p.visible === false ? 'opacity-50' : ''}`;
+        const left = document.createElement('div');
+        left.className = 'flex items-center gap-2 min-w-0';
+        const sw = document.createElement('span');
+        sw.className = 'w-2.5 h-2.5 rounded-full shrink-0 border border-slate-600';
+        sw.style.backgroundColor = p.color;
+        const txt = document.createElement('span');
+        txt.className = 'font-mono truncate text-slate-200';
+        txt.textContent = describePlot(p);
+        txt.title = describePlot(p);
+        left.append(sw, txt);
+        const right = document.createElement('div');
+        right.className = 'flex items-center gap-1.5 shrink-0';
+        const eye = document.createElement('button');
+        eye.className = 'text-slate-400 hover:text-white px-1';
+        eye.innerHTML = `<i class="fa-solid ${p.visible === false ? 'fa-eye-slash' : 'fa-eye'}"></i>`;
+        eye.onclick = () => togglePlot(p.id);
+        const del = document.createElement('button');
+        del.className = 'text-slate-400 hover:text-rose-400 px-1';
+        del.innerHTML = '<i class="fa-solid fa-trash"></i>';
+        del.onclick = () => removePlot(p.id);
+        right.append(eye, del);
+        row.append(left, right);
+        list.appendChild(row);
+    });
+}
 function switchTab(tab) {
     ['grid', 'plots', 'style', 'sheet'].forEach(t => {
-        const content = $(`content-${t}`);
-        const btn = $(`tab-${t}`);
-        if (content) content.classList.toggle('hidden', t !== tab);
-        if (btn) {
-            btn.className = t === tab
-                ? 'flex-1 py-3 px-2 border-b-2 border-blue-500 text-blue-400 flex items-center justify-center gap-1.5 transition-all'
-                : 'flex-1 py-3 px-2 border-b-2 border-transparent hover:text-slate-200 flex items-center justify-center gap-1.5 transition-all';
+        $(`content-${t}`).classList.toggle('hidden', t !== tab);
+        const b = $(`tab-${t}`);
+        if (t === tab) {
+            b.className = 'flex-1 py-3 px-2 border-b-2 border-blue-500 text-blue-400 flex items-center justify-center gap-1.5 transition-all';
+        } else {
+            b.className = 'flex-1 py-3 px-2 border-b-2 border-transparent hover:text-slate-200 flex items-center justify-center gap-1.5 transition-all';
         }
     });
-    if (tab === 'plots') { refreshPlotControls(); updateArrowModeOptions(); }
 }
-
 function setLayoutMode(mode) {
-    config.layoutMode = mode === 'worksheet' ? 'worksheet' : 'single';
-    const ws = config.layoutMode === 'worksheet';
-    const singleBtn = $('modeSingleBtn'), wsBtn = $('modeWorksheetBtn');
-    if (singleBtn) singleBtn.className = !ws
-        ? 'px-3 py-1.5 rounded-md font-medium transition-all bg-blue-600 text-white shadow-sm flex items-center gap-1.5'
-        : 'px-3 py-1.5 rounded-md font-medium transition-all text-slate-400 hover:text-slate-200 flex items-center gap-1.5';
-    if (wsBtn) wsBtn.className = ws
+    config.layoutMode = mode;
+    const ws = mode === 'worksheet';
+    $('modeSingleBtn').className = ws
+        ? 'px-3 py-1.5 rounded-md font-medium transition-all text-slate-400 hover:text-slate-200 flex items-center gap-1.5'
+        : 'px-3 py-1.5 rounded-md font-medium transition-all bg-blue-600 text-white shadow-sm flex items-center gap-1.5';
+    $('modeWorksheetBtn').className = ws
         ? 'px-3 py-1.5 rounded-md font-medium transition-all bg-blue-600 text-white shadow-sm flex items-center gap-1.5'
         : 'px-3 py-1.5 rounded-md font-medium transition-all text-slate-400 hover:text-slate-200 flex items-center gap-1.5';
     refreshPlotControls();
     render();
 }
-
-function setGridGridCount(n) {
-    config.gridCount = WS_SPEC[n] ? n : 1;
+function updateGridCountButtons() {
+    [1, 2, 4, 6].forEach(c => {
+        $(`gridCount-${c}`).className = c === config.gridCount
+            ? 'p-2 bg-blue-600 text-white rounded-lg text-center text-xs font-medium'
+            : 'p-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-center text-xs font-medium';
+    });
+}
+function setGridGridCount(c) {
+    config.gridCount = c;
     updateGridCountButtons();
     renderPromptInputs();
     refreshPlotControls();
     render();
 }
-
-function updateGridCountButtons() {
-    [1, 2, 4, 6].forEach(n => {
-        const btn = $(`gridCount-${n}`);
-        if (!btn) return;
-        btn.className = n === config.gridCount
-            ? 'p-2 bg-blue-600 text-white rounded-lg text-center text-xs font-medium'
-            : 'p-2 bg-slate-900 border border-slate-800 text-slate-300 rounded-lg text-center text-xs font-medium';
-    });
-}
-
 function updateWorksheetHeader() {
     config.wsTitle = $('wsTitle').value;
     config.wsSubtitle = $('wsSubtitle').value;
     $('wsTitleText').textContent = config.wsTitle;
     $('wsSubtitleText').textContent = config.wsSubtitle;
 }
-
 function renderPromptInputs() {
     const host = $('wsPromptList');
-    if (!host) return;
     host.innerHTML = '';
     for (let i = 0; i < config.gridCount; i++) {
-        const wrap = document.createElement('div');
-        const lab = document.createElement('label');
-        lab.className = 'text-[10px] text-slate-500 block mb-0.5';
-        lab.textContent = `Grid ${i + 1}`;
         const inp = document.createElement('input');
         inp.type = 'text';
         inp.value = config.prompts[i] || '';
+        inp.placeholder = `Grid ${i + 1} prompt`;
         inp.className = 'w-full bg-slate-950 border border-slate-800 rounded px-2 py-1 text-xs text-white';
-        inp.addEventListener('input', () => { config.prompts[i] = inp.value; render(); });
-        wrap.appendChild(lab);
-        wrap.appendChild(inp);
-        host.appendChild(wrap);
+        inp.oninput = () => { config.prompts[i] = inp.value; render(); };
+        host.appendChild(inp);
     }
 }
 
-function clearDomainRangeInputs() {
-    ['drXMin', 'drXMax', 'drYMin', 'drYMax'].forEach(id => { const el = $(id); if (el) el.value = ''; });
-}
-
-function setFuncPreset(expr) {
-    $('funcExpr').value = expr;
-    validateField('func');
-    refreshPreview();
-}
-
-function readDomainRange() {
-    const readOpt = id => {
-        const el = $(id);
-        if (!el || el.value.trim() === '') return null;
-        const v = parseFloat(el.value);
-        return Number.isFinite(v) ? v : null;
-    };
-    const dr = { xMin: readOpt('drXMin'), xMax: readOpt('drXMax'), yMin: readOpt('drYMin'), yMax: readOpt('drYMax') };
-    if (dr.xMin !== null && dr.xMax !== null && dr.xMin > dr.xMax) throw new Error('Domain x min must be ≤ x max');
-    if (dr.yMin !== null && dr.yMax !== null && dr.yMin > dr.yMax) throw new Error('Range y min must be ≤ y max');
-    return dr;
-}
-
-function addPlotElement() {
-    showPlotError('');
-    if (!selectedPlotType) return;
-    if (isLocked(selectedPlotType)) {
-        showPlotError(`${TYPE_META[selectedPlotType].label} plotting is locked in ${PLANE_MODES[config.planeType].short} mode.`);
-        return;
-    }
-    const target = config.layoutMode === 'worksheet'
-        ? ($('targetGrid').value === 'all' ? 'all' : parseInt($('targetGrid').value, 10))
-        : 'all';
-    const base = { id: ++plotIdSeq, type: selectedPlotType, color: selectedColor, visible: true, target };
-    try {
-        if (selectedPlotType === 'point') {
-            const x = parseFloat($('ptX').value);
-            const y = config.planeType === 'numberline' ? 0 : parseFloat($('ptY').value);
-            if (!Number.isFinite(x) || !Number.isFinite(y)) throw new Error('Enter valid coordinates');
-            plots.push({ ...base, x, y, label: $('ptLabel').value });
-            counters.point++; labelDirty.point = false; autoLabel('point');
-        } else if (selectedPlotType === 'function') {
-            const expr = $('funcExpr').value.trim();
-            analyzeEquation(expr);
-            const dr = readDomainRange();
-            const endArrows = $('showEndArrows') ? $('showEndArrows').checked : true;
-            const endArrowMode = $('endArrowMode') ? $('endArrowMode').value : 'auto';
-            plots.push({ ...base, expr, dr, endArrows, endArrowMode });
-        } else if (selectedPlotType === 'inequality') {
-            const expr = $('ineqExpr').value.trim(), op = $('ineqOp').value;
-            analyzeInequality({ expr, op });
-            const dr = readDomainRange();
-            const endArrows = $('showEndArrows') ? $('showEndArrows').checked : true;
-            const endArrowMode = $('endArrowMode') ? $('endArrowMode').value : 'auto';
-            plots.push({ ...base, expr, op, dr, endArrows, endArrowMode });
-        } else if (selectedPlotType === 'inequality1d') {
-            const op = $('ineq1dType').value;
-            const a = parseFloat($('ineq1dA').value), b = parseFloat($('ineq1dB').value);
-            if (!Number.isFinite(a) || (op.startsWith('interval') && !Number.isFinite(b))) throw new Error('Enter valid number line values');
-            plots.push({ ...base, op, a, b: Number.isFinite(b) ? b : a });
-        } else if (selectedPlotType === 'complex') {
-            const re = parseFloat($('cplxRe').value), im = parseFloat($('cplxIm').value);
-            if (!Number.isFinite(re) || !Number.isFinite(im)) throw new Error('Enter valid Re and Im values');
-            plots.push({ ...base, re, im, label: $('cplxLabel').value, vector: $('cplxVector').checked, modulus: $('cplxModulus').checked, conjugate: $('cplxConjugate').checked });
-            counters.complex++; labelDirty.complex = false; autoLabel('complex');
-        } else if (selectedPlotType === 'vector') {
-            const x1 = parseFloat($('vecX1').value), y1 = parseFloat($('vecY1').value), x2 = parseFloat($('vecX2').value), y2 = parseFloat($('vecY2').value);
-            if (![x1, y1, x2, y2].every(Number.isFinite)) throw new Error('Enter valid vector coordinates');
-            plots.push({ ...base, x1, y1, x2, y2, label: $('vecLabel').value });
-        }
-        render();
-        toast('Object plotted', 'ok');
-    } catch (e) {
-        showPlotError(e.message || 'Could not plot object');
-    }
-}
-
-function describePlot(p) {
-    let text = '';
-    if (p.type === 'point') text = p.label || `(${fmtNum(p.x)}, ${fmtNum(p.y)})`;
-    else if (p.type === 'function') text = p.expr;
-    else if (p.type === 'inequality') text = inequalityText(p);
-    else if (p.type === 'complex') text = p.label || fmtComplex(p.re, p.im);
-    else if (p.type === 'vector') text = p.label || `(${fmtNum(p.x1)},${fmtNum(p.y1)}) → (${fmtNum(p.x2)},${fmtNum(p.y2)})`;
-    else if (p.type === 'inequality1d') text = INEQ1D_TEX[p.op].replace('\\le ', '≤').replace('\\ge ', '≥').replace('a', fmtNum(p.a)).replace('b', fmtNum(p.b));
-    else text = p.type;
-    if ((p.type === 'function' || p.type === 'inequality') && p.dr) {
-        const parts = [];
-        if (p.dr.xMin !== null || p.dr.xMax !== null) parts.push(`${p.dr.xMin ?? '-∞'}≤x≤${p.dr.xMax ?? '∞'}`);
-        if (p.dr.yMin !== null || p.dr.yMax !== null) parts.push(`${p.dr.yMin ?? '-∞'}≤y≤${p.dr.yMax ?? '∞'}`);
-        if (parts.length) text += ` [${parts.join(', ')}]`;
-    }
-    return text;
-}
-
-function renderPlotList() {
-    const list = $('plotList'), count = $('plotCount'), note = $('hiddenPlotsNote');
-    if (!list) return;
-    if (count) count.textContent = String(plots.length);
-    list.innerHTML = '';
-    let hiddenCount = 0;
-    plots.forEach(p => {
-        if (!isCapable(p.type)) { hiddenCount++; return; }
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2 bg-slate-900 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs';
-        const left = document.createElement('div');
-        left.className = 'flex items-center gap-2 min-w-0';
-        const dot = document.createElement('span');
-        dot.className = 'w-2.5 h-2.5 rounded-full shrink-0';
-        dot.style.backgroundColor = p.color;
-        const txt = document.createElement('span');
-        txt.className = `truncate font-mono ${p.visible === false ? 'text-slate-500 line-through' : 'text-slate-200'}`;
-        txt.textContent = describePlot(p);
-        left.appendChild(dot); left.appendChild(txt);
-        const right = document.createElement('div');
-        right.className = 'flex items-center gap-1.5 shrink-0';
-        const eye = document.createElement('button');
-        eye.type = 'button';
-        eye.className = 'text-slate-400 hover:text-blue-400';
-        eye.innerHTML = `<i class="fa-solid ${p.visible === false ? 'fa-eye-slash' : 'fa-eye'}"></i>`;
-        eye.addEventListener('click', () => { p.visible = p.visible === false; render(); });
-        const del = document.createElement('button');
-        del.type = 'button';
-        del.className = 'text-slate-400 hover:text-rose-400';
-        del.innerHTML = '<i class="fa-solid fa-trash"></i>';
-        del.addEventListener('click', () => { plots = plots.filter(x => x.id !== p.id); render(); });
-        right.appendChild(eye); right.appendChild(del);
-        row.appendChild(left); row.appendChild(right);
-        list.appendChild(row);
-    });
-    if (note) {
-        note.textContent = hiddenCount ? `${hiddenCount} object(s) from another plane mode are hidden.` : '';
-        note.classList.toggle('hidden', !hiddenCount);
-    }
-}
-
-function clearAllPlots() {
-    plots = [];
-    render();
-}
-
-/* =====================================================================
-   Reset / export
-   ===================================================================== */
 function resetAll() {
     config = makeDefaultConfig(); plots = []; plotIdSeq = 0;
     counters.point = 1; counters.complex = 1; labelDirty.point = labelDirty.complex = false;
@@ -2255,82 +2323,70 @@ function downloadSVG() {
     triggerDownload(url, `${exportName()}.svg`); setTimeout(() => URL.revokeObjectURL(url), 2000);
     toast('SVG downloaded', 'ok');
 }
-function cropCanvasToContent(canvas, pad = 6) {
-    const ctx = canvas.getContext('2d');
-    const { width: w, height: h } = canvas;
-    const data = ctx.getImageData(0, 0, w, h).data;
-    let minX = w, minY = h, maxX = -1, maxY = -1;
-    for (let y = 0; y < h; y++) {
-        const row = y * w * 4;
-        for (let x = 0; x < w; x++) {
-            if (data[row + x * 4 + 3] > 0) {
-                if (x < minX) minX = x;
-                if (x > maxX) maxX = x;
-                if (y < minY) minY = y;
-                if (y > maxY) maxY = y;
-            }
-        }
-    }
-    if (maxX < minX || maxY < minY) return canvas;
-    const sx = Math.max(0, minX - pad), sy = Math.max(0, minY - pad);
-    const sw = Math.min(w, maxX + pad + 1) - sx;
-    const sh = Math.min(h, maxY + pad + 1) - sy;
-    const out = document.createElement('canvas');
-    out.width = sw; out.height = sh;
-    out.getContext('2d').drawImage(canvas, sx, sy, sw, sh, 0, 0, sw, sh);
-    return out;
-}
-function renderExportCanvas(onDone) {
+function renderToPNGBlob(callback) {
     const { svg, w, h } = buildExportSVG();
     const scale = parseFloat($('exportScale').value) || 2;
     const img = new Image();
     img.onload = () => {
-        let canvas = document.createElement('canvas');
+        const canvas = document.createElement('canvas');
         canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+        let outCanvas = canvas;
         if (config.transparentBg && config.layoutMode !== 'worksheet') {
-            canvas = cropCanvasToContent(canvas, Math.round(6 * scale));
+            const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imgData.data;
+            let minX = canvas.width, minY = canvas.height, maxX = -1, maxY = -1;
+            for (let y = 0; y < canvas.height; y++) {
+                for (let x = 0; x < canvas.width; x++) {
+                    if (data[(y * canvas.width + x) * 4 + 3] > 0) {
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                }
+            }
+            if (maxX >= minX && maxY >= minY) {
+                const pad = Math.round(4 * scale);
+                minX = Math.max(0, minX - pad);
+                minY = Math.max(0, minY - pad);
+                maxX = Math.min(canvas.width - 1, maxX + pad);
+                maxY = Math.min(canvas.height - 1, maxY + pad);
+                const cw = maxX - minX + 1, ch = maxY - minY + 1;
+                outCanvas = document.createElement('canvas');
+                outCanvas.width = cw; outCanvas.height = ch;
+                outCanvas.getContext('2d').drawImage(canvas, minX, minY, cw, ch, 0, 0, cw, ch);
+            }
         }
-        onDone(canvas);
+        outCanvas.toBlob(blob => callback(blob), 'image/png');
     };
-    img.onerror = () => toast('PNG export failed', 'error');
+    img.onerror = () => callback(null);
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(serializeSVG(svg));
 }
 function downloadPNG() {
-    renderExportCanvas(canvas => {
-        canvas.toBlob(blob => {
-            if (!blob) { toast('PNG export failed', 'error'); return; }
-            const url = URL.createObjectURL(blob);
-            triggerDownload(url, `${exportName()}.png`); setTimeout(() => URL.revokeObjectURL(url), 2000);
-            toast('PNG downloaded', 'ok');
-        }, 'image/png');
+    renderToPNGBlob(blob => {
+        if (!blob) { toast('PNG export failed', 'error'); return; }
+        const url = URL.createObjectURL(blob);
+        triggerDownload(url, `${exportName()}.png`); setTimeout(() => URL.revokeObjectURL(url), 2000);
+        toast('PNG downloaded', 'ok');
     });
 }
 function copyPNGToClipboard() {
-    if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
-        toast('Clipboard image copy is not supported in this browser', 'error');
-        return;
-    }
-    renderExportCanvas(canvas => {
-        canvas.toBlob(async blob => {
-            if (!blob) { toast('Copy failed', 'error'); return; }
-            try {
-                await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-                toast('Image copied to clipboard!', 'ok');
-            } catch (err) {
-                console.warn('Clipboard copy failed:', err);
-                toast('Clipboard permission denied — try Download PNG', 'error');
-            }
-        }, 'image/png');
+    renderToPNGBlob(async blob => {
+        if (!blob) { toast('Could not generate PNG', 'error'); return; }
+        try {
+            await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+            toast('Copied PNG to clipboard!', 'ok');
+        } catch (err) {
+            toast('Clipboard copy blocked by browser — use PNG download', 'error');
+        }
     });
 }
 function printPage() { closeExportModal(); setTimeout(() => window.print(), 50); }
 
-/* =====================================================================
-   Init
-   ===================================================================== */
 function initApp() {
-    // live preview / label wiring
     const on = (ids, fn, ev = 'input') => ids.forEach(id => $(id).addEventListener(ev, fn));
     on(['ptX', 'ptY'], () => { autoLabel('point'); refreshPreview(); });
     on(['ptLabel'], () => { labelDirty.point = true; refreshPreview(); });
@@ -2339,9 +2395,10 @@ function initApp() {
     on(['funcExpr'], () => { validateField('func'); refreshPreview(); });
     on(['ineqExpr'], () => { validateField('ineq'); refreshPreview(); });
     on(['ineqOp'], () => { validateField('ineq'); refreshPreview(); }, 'change');
+    on(['drXMin', 'drXMax', 'drYMin', 'drYMax'], updateArrowModeOptions);
     on(['ineq1dA', 'ineq1dB', 'vecLabel', 'vecX1', 'vecY1', 'vecX2', 'vecY2'], refreshPreview);
     on(['ineq1dType'], () => toggle1dIneqInputs($('ineq1dType').value), 'change');
-    ['funcExpr', 'ineqExpr', 'ptLabel', 'cplxLabel', 'ptX', 'ptY', 'cplxRe', 'cplxIm', 'vecX1', 'vecY1', 'vecX2', 'vecY2', 'ineq1dA', 'ineq1dB'].forEach(id =>
+    ['funcExpr', 'ineqExpr', 'ptLabel', 'cplxLabel', 'ptX', 'ptY', 'cplxRe', 'cplxIm', 'vecX1', 'vecY1', 'vecX2', 'vecY2', 'ineq1dA', 'ineq1dB', 'drXMin', 'drXMax', 'drYMin', 'drYMax', 'shDrXMin', 'shDrXMax', 'shDrYMin', 'shDrYMax'].forEach(id =>
         $(id).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); addPlotElement(); } }));
     $('zoomSelect').addEventListener('change', e => { config.zoom = e.target.value; applyZoom(); });
     $('exportModal').addEventListener('click', e => { if (e.target === $('exportModal')) closeExportModal(); });
@@ -2359,7 +2416,6 @@ function initApp() {
     switchTab('grid');
 }
 window.addEventListener('DOMContentLoaded', initApp);
-
     </script>
 </body>
 </html>
